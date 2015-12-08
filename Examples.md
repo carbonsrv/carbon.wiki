@@ -8,8 +8,8 @@ For more advanced things, check the wiki out, but don't worry if there is no pag
 
 ``` lua
 srv.GET("/", mw.echo(doctype()( -- Write a static html site out.
-  content("<h1>Hello world!</h1>")
-))
+  "<h1>Hello world!</h1>"
+)))
 
 print("Good to go!") -- Output a message to prove we are done.
 ```
