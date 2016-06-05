@@ -22,4 +22,4 @@ A running CPaste instance is located at <http://pb.i0i0.me>.
 ## Basic Blog
 
 Take a look at [CBlargh](http://github.com/carbonsrv/cblargh).
-vifino runs his blog at <http://blog.i0i0.me> - Powered by CBlargh and the "RETROBLAST" theme.
+vifino runs his blog at <http://blog.i0i0.me> - Powered by CBlargh and the "BITCRUNCH" theme.
