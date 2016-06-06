@@ -1,6 +1,6 @@
 # kvstore
 
-A simple memory backed temporary key-value store for all your needs. 
+A simple thread save memory backed temporary key-value store for all your needs.
 
 ## `kvstore.set(name, value)`
 Sets the entry `name` to `value`.
