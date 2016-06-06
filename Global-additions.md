@@ -5,7 +5,7 @@
 This allows one to format a string using %.
 
 Example:
-```
+```lua
 print("Hello, %s!" % "world")
 -- is the same as
 print(string.format("Hello, %s!", "world"))
