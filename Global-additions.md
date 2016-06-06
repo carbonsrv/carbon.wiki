@@ -16,7 +16,7 @@ print(string.format("How are you %s, %s?", "today", "my friend"))
 ```
 
 # `syntaxhl(code[, customcss])`
-Highlights `code` using a syntax agnostic highlighter, namely (syntaxhighlight)[https://github.com/sourcegraph/syntaxhighlight], returning HTML.
+Highlights `code` using a syntax agnostic highlighter, namely [syntaxhighlight](https://github.com/sourcegraph/syntaxhighlight), returning HTML.
 
 `customcss`
- is optionally a (code-prettify)[https://github.com/google/code-prettify] compatible theme.
+ is optionally a [code-prettify](https://github.com/google/code-prettify) compatible theme.
