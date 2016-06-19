@@ -1,0 +1,64 @@
+# sql
+A library for database support
+Currently mysql, sqlite3 and postgres are supported
+
+## `sql.drivers()`
+Returns a table containing all drivers available, currently: `{"mysql","sqlite3","postgres"}`
+
+## `sql.open(drivername, source)`
+Returns a new sql_database object, driver name has to be one returned from `sql.drivers()`
+### Example for a sqlite3 database in memory:
+```lua
+local db = sql.open("sqlite3",":memory:")
+```
+
+## `sql_database:exec(statement, ...)`
+Executes a sql statement, `$1`, `$2` etc. are replaced by the extra arguments passed to it
+### Example
+```lua
+db:exec("CREATE TABLE users (name text, age int)") -- Create a new table called users with the rows name and age
+db:exec("CREATE TABLE admins (name text, age int)") -- Same as above for admins
+db:exec("INSERT INTO users (name, age) VALUES ($1, $2)", "bauen1", 15)
+db:exec("INSERT INTO users (name, age) VALUES ($1, $2)", "bob", 21)
+db:exec("INSERT INTO admins (name, age) VALUES ($1, $2)", "vifino", 16)
+```
+
+## `sql_database:query(statement, ...)`
+Executes a sql statement and returns the results if successful else returns nil and a error message
+It also accepts extra arguments like `sql_database:exec(statement, ...)`
+Surround with `assert()` to see the error messages
+### Example
+```lua
+local rows = assert(db:query("SELECT * FROM users"))
+for row_number=1, rows.n do
+  print("Showing row number " .. tostring(row_number))
+  for k,v in pairs(rows[row_number]) do
+    print("> " .. k, v)
+  end
+end
+```
+
+## `sql_database:prepare(statement)`
+Just like `sql_database:query(statement, ...)` but you prepare a statement beforehand and then execute it repeatedly
+
+
+### Example
+```lua
+local tables = {"users", "admins"}
+local statement = db:prepare("SELECT * FROM $1")
+for _,table_name in pairs(tables) do
+  local rows = statement:query(table_name)
+  for row_number=1, rows.n do
+    print("Showing row number " .. tostring(row_number))
+    for k,v in pairs(rows[row_number]) do
+      print("> " .. k, v)
+    end
+  end
+end
+```
+
+## `sql_database:close()`
+Closes a database object
+
+## `sql.con`
+Don't mess with this unless you know what your doing
