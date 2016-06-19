@@ -44,10 +44,11 @@ Just like `sql_database:query(statement, ...)` but you prepare a statement befor
 
 ### Example
 ```lua
-local tables = {"users", "admins"}
-local statement = db:prepare("SELECT * FROM $1")
-for _,table_name in pairs(tables) do
-  local rows = statement:query(table_name)
+local min_ages = {8, 18}
+local statement = db:prepare("SELECT * FROM users WHERE age>=$1")
+for _,min_age in pairs(min_ages) do
+  print("Users with a minimum age of " .. tostring(min_age))
+  local rows = statement:query(min_age)
   for i=1, rows.n do
     print("Showing row number " .. tostring(i))
     for k,v in pairs(rows[i]) do
