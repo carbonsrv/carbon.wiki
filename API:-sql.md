@@ -30,10 +30,10 @@ Surround with `assert()` to see the error messages
 ### Example
 ```lua
 local rows = assert(db:query("SELECT * FROM users"))
-for row_number=1, rows.n do
-  print("Showing row number " .. tostring(row_number))
-  for k,v in pairs(rows[row_number]) do
-    print("> " .. k, v)
+for i=1, rows.n do
+  print("Showing row number " .. tostring(i))
+  for k,v in pairs(rows[i]) do
+    print("> " .. tostring(k), tostring(v))
   end
 end
 ```
@@ -48,10 +48,10 @@ local tables = {"users", "admins"}
 local statement = db:prepare("SELECT * FROM $1")
 for _,table_name in pairs(tables) do
   local rows = statement:query(table_name)
-  for row_number=1, rows.n do
-    print("Showing row number " .. tostring(row_number))
-    for k,v in pairs(rows[row_number]) do
-      print("> " .. k, v)
+  for i=1, rows.n do
+    print("Showing row number " .. tostring(i))
+    for k,v in pairs(rows[i]) do
+      print("> " .. tostring(k), tostring(v))
     end
   end
 end
