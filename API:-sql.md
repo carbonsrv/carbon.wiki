@@ -1,16 +1,25 @@
 # sql
 A library for database support
+
 Currently mysql, sqlite3 and postgres are supported
 
 ## `sql.drivers()`
 Returns a table containing all drivers available, currently: `{"mysql","sqlite3","postgres"}`
 
-## `sql.open(drivername, source)`
+## `sql.open(drivername, dsn)`
 Returns a new sql_database object, driver name has to be one returned from `sql.drivers()`
 ### Example for a sqlite3 database in memory:
 ```lua
 local db = sql.open("sqlite3",":memory:")
 ```
+
+The `dsn` string depends on the driver:
+* `mysql`
+  - https://github.com/go-sql-driver/mysql#dsn-data-source-name
+* `postgres``
+  - https://godoc.org/github.com/lib/pq#hdr-Connection_String_Parameters
+* `sqlite`
+  - https://godoc.org/github.com/mattn/go-sqlite3#SQLiteDriver.Open
 
 ## `sql_database:exec(statement, ...)`
 Executes a sql statement, `$1`, `$2` etc. are replaced by the extra arguments passed to it
