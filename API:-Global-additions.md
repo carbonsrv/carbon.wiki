@@ -15,6 +15,9 @@ print("How are you %s, %s?" % {"today", "my friend"})
 print(string.format("How are you %s, %s?", "today", "my friend"))
 ```
 
+# `unixtime()`
+Returns the current unix time stamp.
+
 # `syntaxhl(code[, customcss])`
 Highlights `code` using a syntax agnostic highlighter, namely [syntaxhighlight](https://github.com/sourcegraph/syntaxhighlight), returning HTML.
 
