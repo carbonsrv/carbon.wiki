@@ -28,11 +28,14 @@ A library for database support
   - DSN: 
     * `""`
       - Defaults to `""`, public queries.
+    * `"env"`
+      - Public query with custom env.
+      - env is for YQL datastore, for example: to use datatables.org, `store://datatables.org/alltableswithkeys`
     * `"consumerkey|consumersecret"`
       - Private API query
     * `"consumerkey|consumersecret|env"``
       - Private API query with env
-  - https://github.com/mattn/go-yql
+  - https://github.com/vifino/go-yql
 
 The following examples are for `sqlite3`. You should look at `tests/sqltest.lua` for a `ql`/`ql-mem` example.
 
