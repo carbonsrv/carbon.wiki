@@ -4,7 +4,7 @@ A library for database support
 Currently mysql, sqlite3 and postgres are supported
 
 ## `sql.drivers()`
-Returns a table containing all drivers available, currently: `{"mysql","sqlite3","postgres"}`
+Returns a table containing all drivers available, currently: `{"mysql","sqlite3","postgres","yql","ql","ql-mem"}`
 
 ## `sql.open(drivername, dsn)`
 Returns a new sql_database object, driver name has to be one returned from `sql.drivers()`
@@ -13,13 +13,29 @@ Returns a new sql_database object, driver name has to be one returned from `sql.
 local db = sql.open("sqlite3",":memory:")
 ```
 
-The `dsn` string depends on the driver:
+The `dsn` string, SQL syntax and more depends on the driver:
 * `mysql`
-  - https://github.com/go-sql-driver/mysql#dsn-data-source-name
-* `postgres``
-  - https://godoc.org/github.com/lib/pq#hdr-Connection_String_Parameters
-* `sqlite`
-  - https://godoc.org/github.com/mattn/go-sqlite3#SQLiteDriver.Open
+  - MySQL Syntax.
+  - DSN: https://github.com/go-sql-driver/mysql#dsn-data-source-name
+* `postgres`
+  - Postgres Syntax.
+  - DSN: https://godoc.org/github.com/lib/pq#hdr-Connection_String_Parameters
+* `sqlite3`
+  - SQLite3 Syntax.
+  - DSN: https://godoc.org/github.com/mattn/go-sqlite3#SQLiteDriver.Open
+* `yql`
+  - YQL: Yahoo Query Language
+  - DSN: 
+    * `""`
+      - Defaults to `""`, public queries.
+    * `"consumerkey|consumersecret"`
+      - Private API query
+    * `"consumerkey|consumersecret|env"``
+      - Private API query with env
+  - https://github.com/mattn/go-yql
+* `ql`/`ql-mem`
+  - Simple database purely in Go.
+  - https://godoc.org/github.com/cznic/ql
 
 ## `sql_database:exec(statement, ...)`
 Executes a sql statement, `$1`, `$2` etc. are replaced by the extra arguments passed to it
