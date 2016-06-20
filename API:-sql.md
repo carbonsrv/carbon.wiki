@@ -103,9 +103,6 @@ for _,min_age in pairs(min_ages) do
 end
 ```
 
-## `sql_database:close()`
-Closes a database object
-
 ## `sql_database:begin([fn])`
 Enters transaction mode.
 
@@ -113,5 +110,8 @@ If you pass it a function, it will be executed. The body should contain `sql_dat
 
 If you do not pass it a function, you can call `sql_database:commit()` and `sql_database:rollback()` on your own.
 
+## `sql_database:close()`
+Closes a database object
+
 ## `sql_database.con`
-Don't mess with this unless you know what your doing
+Don't mess with this unless you know what your doing.
