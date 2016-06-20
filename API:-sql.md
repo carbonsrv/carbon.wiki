@@ -38,7 +38,8 @@ The following examples are for `sqlite3`. You should look at `tests/sqltest.lua`
 
 ---
 ```
-Backend recommendation? Uhhh, I find ql/ql-mem interesting, because it is completely written in Go and has compression and who knows what other goodies.
+Backend recommendation? Uhhh, I find ql/ql-mem interesting.
+It is completely written in Go and has compression and who knows what other goodies.
 - vifino
 ```
 ---
