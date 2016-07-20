@@ -5,7 +5,7 @@ A simple thread safe memory backed temporary key-value store for all your needs.
 ## `kvstore.set(name, value)`
 Sets the entry `name` to `value`.
 
-## `kvstore.get(name)`
+## `value = kvstore.get(name)`
 Returns the set entry `name` or `nil`.
 
 ## `kvstore.del(name)`
