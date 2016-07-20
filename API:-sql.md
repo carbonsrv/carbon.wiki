@@ -48,10 +48,10 @@ It is completely written in Go and has compression and who knows what other good
 ---
 # API
 
-## `sql.drivers()`
+## `drivers = sql.drivers()`
 Returns a table containing all drivers available, currently: `{"mysql","sqlite3","postgres","yql","ql","ql-mem"}`
 
-## `sql.open(drivername[, dsn])`
+## `db, error = sql.open(drivername[, dsn])`
 Returns a new sql_database object, driver name has to be one returned from `sql.drivers()`
 `dsn` defaults to `""`.
 ### Example for a sqlite3 database in memory:
@@ -61,7 +61,7 @@ local db = sql.open("sqlite3",":memory:")
 
 The `dsn` string, SQL syntax and more depends on the driver, look above.
 
-## `sql_database:exec(statement[, ...])`
+## `error = sql_database:exec(statement[, ...])`
 Executes a sql statement, `$1`, `$2` etc. are replaced by the extra arguments passed to it, if any.
 ### Example
 ```lua
@@ -72,7 +72,7 @@ db:exec("INSERT INTO users (name, age) VALUES ($1, $2)", "bob", 21)
 db:exec("INSERT INTO admins (name, age) VALUES ($1, $2)", "vifino", 16)
 ```
 
-## `sql_database:query(statement[, ...])`
+## `rows, error = sql_database:query(statement[, ...])`
 Executes a sql statement and returns the results if successful else returns nil and a error message
 It also accepts extra arguments like `sql_database:exec(statement[, ...])`
 Surround with `assert()` to see the error messages
@@ -87,7 +87,7 @@ for i=1, rows.n do
 end
 ```
 
-## `sql_database:prepare(statement)`
+## `statement, error = sql_database:prepare(statement)`
 Just like `sql_database:query(statement[, ...])` but you prepare a statement beforehand and then execute it repeatedly
 
 ### Example
@@ -113,7 +113,7 @@ If you pass it a function, it will be executed. The body should contain `sql_dat
 
 If you do not pass it a function, you can call `sql_database:commit()` and `sql_database:rollback()` on your own.
 
-## `sql_database:close()`
+## `success, error = sql_database:close()`
 Closes a database object
 
 ## `sql_database.con`
