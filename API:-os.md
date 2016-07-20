@@ -2,16 +2,16 @@
 
 Similar to the `io` library, the `os` library also lacks some important functions.
 
-## `os.exists(path)`
+## `exists = os.exists(path)`
 Checks if a file/directory at `path` exists, returning `true` if it does, otherwise `false`.
 
-## `os.pwd()`
+## `path = os.pwd()`
 Returns the current directory.
 
 ## `os.chdir(path)`
 Changes current directory to `path`.
 
-## `os.abspath(path)`
+## `absolute_path = os.abspath(path)`
 Resolves the relative directory path `path` to an absolute one, returning that.
 
 ## `os.sleep(secs)`
