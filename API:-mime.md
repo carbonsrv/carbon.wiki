@@ -2,7 +2,7 @@
 
 Queries the MIME database.
 
-## `mime.byext(ext)`
+## `mimetype = mime.byext(ext)`
 Returns the correct mime type for a file with the extension `ext`.
 
 Example:
@@ -10,7 +10,7 @@ Example:
 print(mime.byext(".txt")) -- prints "text/plain; charset=utf-8"
 ```
 
-## `mime.bytype(type)`
+## `ext = mime.bytype(type)`
 The opposite of `mime.byext`.
 
 Example:
