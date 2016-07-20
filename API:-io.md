@@ -4,7 +4,7 @@ There are a couple functions lacking in Lua in terms of I/O.
 
 Below are functions which hopefully fill that lack.
 
-## `list = io.list(dir)`
+## `list, error = io.list(dir)`
 Returns a list of files and directories in a directory as a numerated table.
 
 If listing fails, it returns `nil` as its first return value, with the second one being the error (`assert` compatible).
